@@ -45,6 +45,30 @@
                                 &middot; Not done
                             {% endif %}
                         </p>
+                        {% if entry["kind"] == "todo" %}
+                            <p class="entry-meta">
+                                {% if entry["due_date"] %}
+                                    Due {{ entry["due_date"] }} &middot;
+                                {% endif %}
+                                Priority:
+                                <span class="priority priority-{{ entry['priority']|lower }}">
+                                    {{ entry["priority"] }}
+                                </span>
+                            </p>
+                        {% endif %}
+                        {% if entry["tags"] %}
+                            <ul class="tags" aria-label="Tags">
+                                {% for tag in entry["tags"] %}
+                                    <li>{{ tag }}</li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                        {% if entry["kind"] == "note" and entry["summary"] %}
+                            <section class="summary" aria-label="Note summary">
+                                <h3>Summary</h3>
+                                <p>{{ entry["summary"] }}</p>
+                            </section>
+                        {% endif %}
                         {% if entry["kind"] == "todo" and not entry["completed"] %}
                             <form action="{{ url_for('entries.mark_complete', entry_id=entry['id']) }}" method="post">
                                 <button type="submit">Mark done</button>

@@ -55,6 +55,35 @@ def test_entry_content_is_html_escaped(client):
     assert b"<script>" not in response.data
 
 
+def test_ai_features_are_visible_on_saved_entries(client):
+    client.post(
+        "/entries",
+        data={
+            "kind": "todo",
+            "content": "Urgent dentist appointment tomorrow",
+        },
+    )
+    client.post(
+        "/entries",
+        data={
+            "kind": "note",
+            "content": (
+                "The project launch needs a clear budget. "
+                "The team will review the timeline next."
+            ),
+        },
+    )
+
+    response = client.get("/")
+
+    assert b"Due " in response.data
+    assert b"Priority:" in response.data
+    assert b"High" in response.data
+    assert b"health" in response.data
+    assert b"Summary" in response.data
+    assert b"project" in response.data
+
+
 def test_complete_todo_redirects_and_is_repeatable(client):
     with client.application.app_context():
         todo_id = create_entry("todo", "Complete me")

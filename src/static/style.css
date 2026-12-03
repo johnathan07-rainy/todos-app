@@ -77,6 +77,47 @@ button {
     font-size: 0.9rem;
 }
 
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0;
+    list-style: none;
+}
+
+.tags li {
+    border-radius: 999px;
+    padding: 0.2rem 0.65rem;
+    color: #334d72;
+    background: #e9f0fa;
+    font-size: 0.85rem;
+}
+
+.summary {
+    border-left: 3px solid #8da7ce;
+    padding-left: 0.75rem;
+}
+
+.summary h3 {
+    margin-bottom: 0.35rem;
+    font-size: 1rem;
+}
+
+.priority-high {
+    color: #9c2525;
+    font-weight: 700;
+}
+
+.priority-medium {
+    color: #805a10;
+    font-weight: 700;
+}
+
+.priority-low {
+    color: #44634d;
+    font-weight: 700;
+}
+
 .error {
     color: #9c2525;
 }

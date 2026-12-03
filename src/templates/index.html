@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Notes &amp; Todos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Notes &amp; Todos</h1>
+        <p>Capture a note or keep track of a todo.</p>
+    </header>
+
+    <main>
+        <h2>Add an entry</h2>
+        {% if error %}
+            <p class="error" role="alert">{{ error }}</p>
+        {% endif %}
+        <form action="{{ url_for('entries.add_entry') }}" method="post">
+            <label for="kind">Entry type</label>
+            <select id="kind" name="kind" required>
+                <option value="note" {% if submitted_kind|default('note') == 'note' %}selected{% endif %}>Note</option>
+                <option value="todo" {% if submitted_kind|default('note') == 'todo' %}selected{% endif %}>Todo</option>
+            </select>
+
+            <label for="content">Content</label>
+            <textarea id="content" name="content" rows="4" required>{{ submitted_content|default('') }}</textarea>
+            <button type="submit">Add entry</button>
+        </form>
+    </main>
+
+    <main>
+        <h2>Your entries</h2>
+        {% if entries %}
+            <ul class="entry-list">
+                {% for entry in entries %}
+                    <li class="entry">
+                        <p>{{ entry["content"] }}</p>
+                        <p class="entry-meta">
+                            {{ entry["kind"]|capitalize }} &middot; {{ entry["created_at"] }}
+                            {% if entry["kind"] == "todo" and entry["completed"] %}
+                                <span class="completed">Done</span>
+                            {% elif entry["kind"] == "todo" %}
+                                &middot; Not done
+                            {% endif %}
+                        </p>
+                        {% if entry["kind"] == "todo" and not entry["completed"] %}
+                            <form action="{{ url_for('entries.mark_complete', entry_id=entry['id']) }}" method="post">
+                                <button type="submit">Mark done</button>
+                            </form>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No entries yet.</p>
+        {% endif %}
+    </main>
+</body>
+</html>

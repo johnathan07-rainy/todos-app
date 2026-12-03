@@ -1,0 +1,87 @@
+:root {
+    color-scheme: light;
+    font-family: system-ui, sans-serif;
+    color: #202735;
+    background: #f3f5f8;
+}
+
+body {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+header,
+main {
+    background: #fff;
+    border: 1px solid #dfe4eb;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+h1,
+h2,
+p {
+    margin-top: 0;
+}
+
+form {
+    display: grid;
+    gap: 0.75rem;
+}
+
+textarea,
+select,
+button {
+    font: inherit;
+}
+
+textarea,
+select {
+    border: 1px solid #aeb8c6;
+    border-radius: 0.35rem;
+    padding: 0.6rem;
+}
+
+button {
+    justify-self: start;
+    border: 0;
+    border-radius: 0.35rem;
+    padding: 0.6rem 1rem;
+    color: #fff;
+    background: #2459a6;
+    cursor: pointer;
+}
+
+.entry-list {
+    display: grid;
+    gap: 0.75rem;
+    padding: 0;
+    list-style: none;
+}
+
+.entry {
+    border: 1px solid #dfe4eb;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    overflow-wrap: anywhere;
+}
+
+.entry p {
+    white-space: pre-wrap;
+}
+
+.entry-meta {
+    color: #596579;
+    font-size: 0.9rem;
+}
+
+.error {
+    color: #9c2525;
+}
+
+.completed {
+    color: #44634d;
+    font-weight: 600;
+}
